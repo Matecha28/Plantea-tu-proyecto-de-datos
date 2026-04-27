@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario de Proyectos · Laboratorio de Periodismo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #e8c547;
+    --accent2: #5b8ff9;
+    --accent3: #ff6b6b;
+    --text: #f0ede6;
+    --text-muted: #888;
+    --text-dim: #555;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    padding: 48px 40px 32px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,197,71,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .lab-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lab-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text);
+    max-width: 700px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .subtitle {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 560px;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-top: 0;
+    padding: 0 40px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Tab content */
+  .tab-content { display: none; padding: 40px; }
+  .tab-content.active { display: block; }
+
+  /* Section title */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 32px;
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  /* Form styles */
+  .form-block {
+    margin-bottom: 32px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    position: relative;
+  }
+  .form-block:hover {
+    border-color: #3a3a3a;
+  }
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  label {
+    display: block;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .field-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  input[type="text"], textarea, select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+  textarea { min-height: 80px; }
+
+  .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .chip.selected {
+    background: rgba(232,197,71,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .chip input { display: none; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: #0f0f0f;
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: #f0d060; transform: translateY(-1px); }
+
+  /* Ideas grid */
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .idea-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+  }
+  .idea-card.selected {
+    border-color: var(--accent);
+    background: rgba(232,197,71,0.04);
+  }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 100px;
+    display: inline-flex;
+    width: fit-content;
+  }
+  .tag-justicia { background: rgba(255,107,107,0.15); color: #ff8c8c; }
+  .tag-elecciones { background: rgba(91,143,249,0.15); color: #7aabff; }
+  .tag-desinformacion { background: rgba(232,197,71,0.15); color: var(--accent); }
+  .tag-social { background: rgba(100,200,150,0.15); color: #80d4a8; }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-body {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .card-data {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+  .card-data span { color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+
+  .idea-detail {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .idea-card.selected .idea-detail { display: block; }
+  .detail-row {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .detail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .detail-value { color: var(--text-muted); line-height: 1.6; }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); }
+
+  /* Output panel */
+  .output-panel {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 32px;
+    display: none;
+  }
+  .output-panel.visible { display: block; }
+  .output-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .output-title::before {
+    content: '▶';
+    font-size: 8px;
+  }
+  .output-content {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .output-section { margin-bottom: 16px; }
+  .output-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .output-value {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 16px;
+  }
+  .copy-btn:hover { border-color: var(--text-muted); color: var(--text); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--accent);
+    color: #0f0f0f;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    transform: translateY(60px);
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+    transition: width 0.4s ease;
+  }
+
+  /* Semaforo */
+  .semaforo-row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .semaforo-row:last-child { border-bottom: none; }
+  .sem-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .sem-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .sem-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .sem-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 5px 10px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .sem-btn:hover { border-color: #555; color: var(--text); }
+  .sem-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(232,197,71,0.08); }
+  @media (max-width: 700px) {
+    .semaforo-row { grid-template-columns: 1fr; }
+    .sem-btns { justify-content: flex-start; }
+  }
+
+  /* Data source & interview rows */
+  .dynamic-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: grid;
+    gap: 10px;
+  }
+  .dynamic-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .row-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 4px;
+    transition: color 0.15s;
+  }
+  .remove-btn:hover { color: var(--accent3); }
+
+  /* Cronograma */
+  .crono-fase {
+    display: grid;
+    grid-template-columns: 100px 1fr 120px;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 600px) { .crono-fase { grid-template-columns: 1fr; } }
+
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container" style="padding:0">
+    <div class="lab-tag">Laboratorio Universitario El Comercio</div>
+    <h1>Plantea tu <em>proyecto</em> de datos</h1>
+    <p class="subtitle">Una guía para que los equipos definan su propuesta de investigación periodística o social tool. Cubre las 6 dimensiones clave: problema, pregunta, datos, producto, usuario e impacto.</p>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('cuestionario', this)">01 · Propuesta</button>
+  <button class="tab-btn" onclick="showTab('operativo', this)">02 · Empieza tu proyecto</button>
+  <button class="tab-btn" onclick="showTab('ideas', this)">03 · Banco de ideas</button>
+  <button class="tab-btn" onclick="showTab('referencias', this)">04 · Referencias</button>
+</div>
+
+<!-- TAB 1: CUESTIONARIO -->
+<div id="tab-cuestionario" class="tab-content active">
+  <div class="container" style="padding:0">
+
+    <p class="section-desc">Completen cada campo en equipo. No hay respuestas perfectas: el objetivo es articular la propuesta con claridad antes de empezar a trabajar.</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <!-- Bloque 0: Info del equipo -->
+    <div class="form-block">
+      <div class="step-num">DATOS DEL EQUIPO</div>
+      <label>Nombre del equipo o proyecto</label>
+      <p class="field-hint">Puede ser provisional. Un buen nombre ayuda a recordar la identidad del proyecto.</p>
+      <input type="text" id="q_nombre" placeholder="ej. Justicia Invisible, VotoClaro, RadarProcesos..." oninput="updateProgress()">
+    </div>
+
+    <!-- Bloque 1: Problema -->
+    <div class="form-block">
+      <div class="step-num">PASO 01 · PROBLEMA</div>
+      <label>¿Qué falla, vacío o injusticia queremos observar o exponer?</label>
+      <p class="field-hint">Sé específico. No "la corrupción" sino "los expedientes fiscales que se archivan sin sanción en casos de violencia doméstica en regiones del sur". Cuanto más concreto, mejor.</p>
+      <textarea id="q_problema" placeholder="Describe el problema central que motiva tu proyecto..." oninput="updateProgress()"></textarea>
+
+      <div style="margin-top:16px">
+        <label>El problema en datos</label>
+        <p class="field-hint">Ancla el problema en un número concreto. ¿Cuántos casos, cuánto tiempo, cuánto dinero, qué porcentaje? Si aún no lo saben, es lo primero que deben buscar.</p>
+        <input type="text" id="q_problema_dato" placeholder="ej. El 68% de los casos de violencia familiar en el Poder Judicial se archivan sin condena (PJ, 2023)..." oninput="updateProgress()">
+      </div>
+    </div>
+
+    <!-- Bloque 1b: Objetivo -->
+    <div class="form-block">
+      <div class="step-num">PASO 01B · OBJETIVO DEL PROYECTO</div>
+      <label>¿Qué busca lograr este proyecto, de forma concreta y medible?</label>
+      <p class="field-hint">El objetivo no es "informar sobre la justicia" sino algo verificable: ¿qué acción, decisión o conocimiento nuevo produce? Puede seguir la estructura: <em>Verbo + quién + qué + para qué.</em></p>
+      <textarea id="q_objetivo" placeholder="ej. Permitir que cualquier ciudadano consulte el tiempo promedio de resolución de su tipo de denuncia por región, para que pueda tomar decisiones informadas sobre seguir o no su proceso judicial..." oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- Bloque 2: Pregunta -->
+    <div class="form-block">
+      <div class="step-num">PASO 02 · PREGUNTA PERIODÍSTICA</div>
+      <label>¿Qué pregunta central queremos responder o demostrar?</label>
+      <p class="field-hint">Idealmente una sola pregunta que pueda responderse con datos. Puede ser descriptiva (¿qué pasa?), comparativa (¿dónde pasa más?) o causal (¿por qué pasa?). Evita preguntas de sí/no.</p>
+      <textarea id="q_pregunta" placeholder="ej. ¿En qué regiones del Perú tardan más en resolverse los casos de feminicidio y qué factores lo explican?" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- Bloque 3: Datos -->
+    <div class="form-block">
+      <div class="step-num">PASO 03 · DATOS</div>
+      <label>¿Qué datos utilizarían y de dónde los obtendrían?</label>
+      <p class="field-hint">Indica la fuente, el formato probable (CSV, PDF, API, scraping) y si ya existe pública o si requiere pedido por transparencia (Ley N° 27806).</p>
+      <textarea id="q_datos" placeholder="ej. Estadísticas del Poder Judicial (PJ), pedidos de acceso a información al Ministerio Público, scraping de actas ONPE, data abierta del JNE..." oninput="updateProgress()"></textarea>
+
+      <div style="margin-top:16px">
+        <label style="margin-bottom:8px">Tipo de recolección de datos (selecciona los que apliquen)</label>
+        <div class="checkbox-group" id="chips-recoleccion">
+          <label class="chip"><input type="checkbox" value="descarga"> 📥 Descarga directa</label>
+          <label class="chip"><input type="checkbox" value="scraping"> 🕷️ Web scraping</label>
+          <label class="chip"><input type="checkbox" value="api"> ⚙️ API pública</label>
+          <label class="chip"><input type="checkbox" value="transparencia"> 📨 Pedido por transparencia</label>
+          <label class="chip"><input type="checkbox" value="pdf"> 📄 Extracción de PDFs</label>
+          <label class="chip"><input type="checkbox" value="encuesta"> 📋 Encuesta propia</label>
+          <label class="chip"><input type="checkbox" value="IA"> 🤖 Extracción con IA</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque 4: Producto -->
+    <div class="form-block">
+      <div class="step-num">PASO 04 · PRODUCTO / HERRAMIENTA</div>
+      <div class="form-row">
+        <div>
+          <label>¿Qué tipo de producto crearán?</label>
+          <p class="field-hint">El formato determina cómo el usuario interactúa con la información.</p>
+          <div class="checkbox-group" id="chips-producto">
+            <label class="chip"><input type="checkbox" value="mapa"> 🗺️ Mapa interactivo</label>
+            <label class="chip"><input type="checkbox" value="buscador"> 🔍 Buscador / base de datos</label>
+            <label class="chip"><input type="checkbox" value="especial"> 📰 Especial multimedia</label>
+            <label class="chip"><input type="checkbox" value="chatbot"> 💬 Chatbot / asistente</label>
+            <label class="chip"><input type="checkbox" value="visor"> 👁️ Visor / dashboard</label>
+            <label class="chip"><input type="checkbox" value="ranking"> 📊 Ranking / índice</label>
+            <label class="chip"><input type="checkbox" value="simulador"> 🎮 Simulador</label>
+            <label class="chip"><input type="checkbox" value="analizador"> 🔬 Analizador de documentos</label>
+            <label class="chip"><input type="checkbox" value="monitor"> 📡 Monitor en tiempo real</label>
+            <label class="chip"><input type="checkbox" value="red"> 🕸️ Red / grafo interactivo</label>
+          </div>
+        </div>
+        <div>
+          <label>Describe brevemente cómo funcionaría</label>
+          <p class="field-hint">¿Qué puede hacer el usuario? ¿Qué ve primero, qué puede explorar?</p>
+          <textarea id="q_producto" placeholder="ej. El usuario ingresa su región y ve cuánto tiempo tarda en promedio un proceso penal en llegar a sentencia..." oninput="updateProgress()" style="height:140px"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque 5: Usuario -->
+    <div class="form-block">
+      <div class="step-num">PASO 05 · USUARIO OBJETIVO</div>
+      <label>¿A quién le sirve principalmente esta herramienta?</label>
+      <p class="field-hint">Piensen en una persona concreta: su edad, contexto, necesidad específica. No "la ciudadanía" sino "una mujer que acaba de interponer una denuncia y no sabe qué espera".</p>
+      <div class="checkbox-group" id="chips-usuario" style="margin-bottom:12px">
+        <label class="chip"><input type="checkbox" value="ciudadano"> 👤 Ciudadano/a común</label>
+        <label class="chip"><input type="checkbox" value="victima"> 🛡️ Víctima / afectado/a</label>
+        <label class="chip"><input type="checkbox" value="periodista"> 📰 Periodista / investigador/a</label>
+        <label class="chip"><input type="checkbox" value="academico"> 🎓 Académico / estudiante</label>
+        <label class="chip"><input type="checkbox" value="ong"> 🤝 ONG / sociedad civil</label>
+        <label class="chip"><input type="checkbox" value="funcionario"> 🏛️ Funcionario público</label>
+        <label class="chip"><input type="checkbox" value="abogado"> ⚖️ Abogado/a</label>
+        <label class="chip"><input type="checkbox" value="activista"> ✊ Activista / líder comunitario/a</label>
+      </div>
+      <textarea id="q_usuario" placeholder="Describe a tu usuario principal con mayor detalle: ¿qué problema específico enfrenta? ¿por qué necesita esta herramienta ahora?" oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- Bloque 6: Impacto -->
+    <div class="form-block">
+      <div class="step-num">PASO 06 · IMPACTO ESPERADO</div>
+      <label>¿Qué cambiaría si este proyecto existiera?</label>
+      <p class="field-hint">Piensen en impacto informativo (¿qué se sabría que ahora no se sabe?), impacto cívico (¿qué podría hacer la ciudadanía con esto?) e impacto institucional (¿qué presión genera?).</p>
+      <textarea id="q_impacto" placeholder="ej. Los ciudadanos podrían saber si su caso tiene alta probabilidad de archivarse antes de seguir gastando en abogados. Los fiscales sabrían que su desempeño es monitoreado públicamente..." oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- Bloque 7: Vacío -->
+    <div class="form-block">
+      <div class="step-num">PASO 07 · VACÍO QUE CUBRE</div>
+      <label>¿Qué herramienta o cobertura parecida ya existe? ¿En qué se diferencia la tuya?</label>
+      <p class="field-hint">No reinventen la rueda, pero sí mejórenla. Si ya existe algo similar, ¿qué agrega el tuyo? ¿Foco local, dato nuevo, formato más accesible, lenguas originarias, tiempo real?</p>
+      <textarea id="q_vacio" placeholder="ej. Existe el tablero del Poder Judicial pero solo muestra estadísticas agregadas sin desglose por tipo de delito ni por juez. Nosotros añadimos..." oninput="updateProgress()"></textarea>
+    </div>
+
+    <!-- Bloque 8: Riesgos -->
+    <div class="form-block">
+      <div class="step-num">PASO 08 · RIESGOS Y DESAFÍOS</div>
+      <div class="form-row">
+        <div>
+          <label>¿Cuál es el mayor reto técnico?</label>
+          <p class="field-hint">Acceso a datos, calidad de datos, tecnología necesaria...</p>
+          <textarea id="q_riesgo_tec" placeholder="ej. Los expedientes del Poder Judicial están en PDF escaneado sin OCR..." oninput="updateProgress()" style="height:100px"></textarea>
+        </div>
+        <div>
+          <label>¿Cuál es el mayor reto editorial o ético?</label>
+          <p class="field-hint">Sesgo de datos, anonimización, sensibilidad de la información...</p>
+          <textarea id="q_riesgo_edit" placeholder="ej. Publicar datos de víctimas requiere proteger su identidad y validar con expertos en violencia de género..." oninput="updateProgress()" style="height:100px"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="generateOutput()">
+      <span>Generar ficha del proyecto</span>
+      <span>→</span>
+    </button>
+
+    <!-- Output -->
+    <div class="output-panel" id="outputPanel">
+      <div class="output-title">Ficha del proyecto generada</div>
+      <div id="outputContent"></div>
+      <button class="copy-btn" onclick="copyOutput()">⬡ Copiar ficha completa</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 2: OPERATIVO -->
+<div id="tab-operativo" class="tab-content">
+  <div class="container" style="padding:0">
+    <p class="section-title">Empieza tu proyecto</p>
+    <p class="section-desc">Ya tienen la idea clara. Ahora viene lo concreto: ¿cómo obtienen los datos, a quién entrevistan, y si el equipo puede ejecutarlo? Completen esta sección después de definir su propuesta en el Tab 01.</p>
+
+    <!-- BLOQUE A: CHECKLIST DE DATOS -->
+    <div class="form-block">
+      <div class="step-num">SECCIÓN A · OBTENCIÓN DE DATOS</div>
+      <label style="margin-bottom:12px">Para cada fuente de datos que identificaron, marquen cómo la obtendrían</label>
+
+      <div id="data-sources-list"></div>
+
+      <button class="submit-btn" style="background:var(--surface2); color:var(--text-muted); border:1px solid var(--border); margin-top:0" onclick="addDataSource()">
+        + Agregar fuente de datos
+      </button>
+    </div>
+
+    <!-- BLOQUE B: ENTREVISTAS -->
+    <div class="form-block">
+      <div class="step-num">SECCIÓN B · ENTREVISTAS NECESARIAS</div>
+      <label>¿A quién necesitan entrevistar para este proyecto?</label>
+      <p class="field-hint">Piensen en tres tipos: <strong>expertos temáticos</strong> (validan el análisis), <strong>fuentes oficiales</strong> (instituciones con datos) y <strong>usuarios reales</strong> (quienes usarán la herramienta). No es obligatorio tener los tres, pero sí justificar.</p>
+
+      <div id="interviews-list"></div>
+
+      <button class="submit-btn" style="background:var(--surface2); color:var(--text-muted); border:1px solid var(--border); margin-top:8px" onclick="addInterview()">
+        + Agregar entrevista
+      </button>
+    </div>
+
+    <!-- BLOQUE C: VIABILIDAD TÉCNICA -->
+    <div class="form-block">
+      <div class="step-num">SECCIÓN C · VIABILIDAD TÉCNICA DEL EQUIPO</div>
+      <label style="margin-bottom:12px">¿Con qué capacidades cuenta el equipo?</label>
+
+      <div class="checkbox-group" id="chips-skills" style="margin-bottom:20px">
+        <label class="chip"><input type="checkbox" value="python"> 🐍 Python / Colab</label>
+        <label class="chip"><input type="checkbox" value="scraping"> 🕷️ Web scraping</label>
+        <label class="chip"><input type="checkbox" value="sql"> 🗄️ SQL / bases de datos</label>
+        <label class="chip"><input type="checkbox" value="datawrapper"> 📊 Datawrapper / Flourish</label>
+        <label class="chip"><input type="checkbox" value="qgis"> 🗺️ QGIS / mapas</label>
+        <label class="chip"><input type="checkbox" value="html"> 💻 HTML / CSS / JS</label>
+        <label class="chip"><input type="checkbox" value="figma"> 🎨 Figma / diseño</label>
+        <label class="chip"><input type="checkbox" value="ia"> 🤖 Uso de IA (Claude, GPT)</label>
+        <label class="chip"><input type="checkbox" value="pdf"> 📄 Extracción de PDFs</label>
+        <label class="chip"><input type="checkbox" value="nocode"> ⚙️ No-code (Airtable, Glide, n8n)</label>
+      </div>
+
+      <div class="form-row" style="margin-bottom:16px">
+        <div>
+          <label>¿Cuántas personas tiene el equipo?</label>
+          <select id="q_team_size" style="margin-top:6px">
+            <option value="">— seleccionar —</option>
+            <option>1 persona</option>
+            <option>2 personas</option>
+            <option>3 personas</option>
+            <option>4 personas</option>
+            <option>5 o más</option>
+          </select>
+        </div>
+        <div>
+          <label>¿Cuántas semanas tienen para ejecutarlo?</label>
+          <select id="q_weeks" style="margin-top:6px">
+            <option value="">— seleccionar —</option>
+            <option>4 semanas</option>
+            <option>6 semanas</option>
+            <option>8 semanas</option>
+            <option>10 semanas</option>
+            <option>12 semanas o más</option>
+          </select>
+        </div>
+      </div>
+
+      <label>¿Qué necesitan aprender o resolver que hoy no saben hacer?</label>
+      <p class="field-hint">Honestidad ante todo. ¿Necesitan ayuda con scraping? ¿Con IA? ¿Con diseño? Identificar el gap es el primer paso para resolverlo.</p>
+      <textarea id="q_gaps" placeholder="ej. Nunca hemos hecho scraping de PDFs. Necesitaríamos una sesión sobre extracción de texto con Python o una herramienta como Camelot o Tabula..."></textarea>
+    </div>
+
+    <!-- BLOQUE D: CRONOGRAMA GANTT -->
+    <div class="form-block" style="padding:0; overflow:hidden">
+      <div style="padding:20px 24px 16px">
+        <div class="step-num">SECCIÓN D · CRONOGRAMA ESTIMADO</div>
+        <label style="margin-bottom:4px">Gantt del proyecto</label>
+        <p class="field-hint" style="margin-bottom:0">Arrastren los extremos de cada barra para ajustar el inicio y duración. Hagan clic en el nombre de la fase para editarlo. Agreguen o eliminen filas según necesiten.</p>
+      </div>
+
+      <!-- Gantt controls -->
+      <div style="display:flex; align-items:center; gap:12px; padding:0 24px 16px; flex-wrap:wrap">
+        <div style="display:flex; align-items:center; gap:8px">
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--text-dim)">SEMANAS TOTALES:</span>
+          <select id="gantt-total-weeks" onchange="renderGantt()" style="background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:'DM Mono',monospace; font-size:12px; padding:4px 8px; border-radius:4px; outline:none">
+            <option value="6">6</option>
+            <option value="8" selected>8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="16">16</option>
+          </select>
+        </div>
+        <button onclick="addGanttRow()" style="background:none; border:1px dashed var(--border); color:var(--text-muted); font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.08em; padding:5px 14px; border-radius:100px; cursor:pointer; transition:all 0.15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">+ agregar fase</button>
+      </div>
+
+      <!-- Gantt chart -->
+      <div id="gantt-wrap" style="overflow-x:auto; padding:0 24px 24px">
+        <div id="gantt-chart" style="min-width:520px"></div>
+      </div>
+    </div>
+
+    <!-- BLOQUE E: SEMÁFORO DE VIABILIDAD -->
+    <div class="form-block" id="viabilidad-block">
+      <div class="step-num">SECCIÓN E · SEMÁFORO DE VIABILIDAD</div>
+      <label style="margin-bottom:12px">Evalúen cada dimensión del proyecto</label>
+
+      <div id="semaforo-list">
+        <div class="semaforo-row" data-dim="datos">
+          <div class="sem-label">Acceso a datos</div>
+          <div class="sem-desc">¿Tienen certeza de que los datos existen y pueden obtenerlos?</div>
+          <div class="sem-btns">
+            <button class="sem-btn verde" onclick="setSemaforo(this,'datos','verde')">🟢 Sí, seguros</button>
+            <button class="sem-btn amarillo" onclick="setSemaforo(this,'datos','amarillo')">🟡 Con esfuerzo</button>
+            <button class="sem-btn rojo" onclick="setSemaforo(this,'datos','rojo')">🔴 Incierto</button>
+          </div>
+        </div>
+        <div class="semaforo-row" data-dim="tecnica">
+          <div class="sem-label">Capacidad técnica del equipo</div>
+          <div class="sem-desc">¿El equipo puede construir el producto con las habilidades que tiene o puede desarrollar?</div>
+          <div class="sem-btns">
+            <button class="sem-btn verde" onclick="setSemaforo(this,'tecnica','verde')">🟢 Sí, podemos</button>
+            <button class="sem-btn amarillo" onclick="setSemaforo(this,'tecnica','amarillo')">🟡 Con apoyo externo</button>
+            <button class="sem-btn rojo" onclick="setSemaforo(this,'tecnica','rojo')">🔴 Necesitamos aprender mucho</button>
+          </div>
+        </div>
+        <div class="semaforo-row" data-dim="tiempo">
+          <div class="sem-label">Tiempo disponible</div>
+          <div class="sem-desc">¿El alcance del proyecto cabe en el plazo que tienen?</div>
+          <div class="sem-btns">
+            <button class="sem-btn verde" onclick="setSemaforo(this,'tiempo','verde')">🟢 Cómodo</button>
+            <button class="sem-btn amarillo" onclick="setSemaforo(this,'tiempo','amarillo')">🟡 Justo</button>
+            <button class="sem-btn rojo" onclick="setSemaforo(this,'tiempo','rojo')">🔴 Necesitamos reducir alcance</button>
+          </div>
+        </div>
+        <div class="semaforo-row" data-dim="editorial">
+          <div class="sem-label">Viabilidad editorial / ética</div>
+          <div class="sem-desc">¿El proyecto respeta la privacidad, evita daños y puede publicarse sin problemas legales?</div>
+          <div class="sem-btns">
+            <button class="sem-btn verde" onclick="setSemaforo(this,'editorial','verde')">🟢 Sin problemas</button>
+            <button class="sem-btn amarillo" onclick="setSemaforo(this,'editorial','amarillo')">🟡 Requiere validación</button>
+            <button class="sem-btn rojo" onclick="setSemaforo(this,'editorial','rojo')">🔴 Hay riesgos a resolver</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="viabilidad-resultado" style="display:none; margin-top:20px; padding:16px; border-radius:4px; border: 1px solid var(--border)">
+        <div class="output-label" style="margin-bottom:8px">Resultado</div>
+        <div id="viabilidad-texto" style="font-size:14px; line-height:1.7"></div>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="generateOperativo()">
+      <span>Generar plan de proyecto</span>
+      <span>→</span>
+    </button>
+
+    <div class="output-panel" id="outputPanelOp">
+      <div class="output-title">Plan operativo del proyecto</div>
+      <div id="outputContentOp"></div>
+      <button class="copy-btn" onclick="copyOutputOp()">⬡ Copiar plan completo</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 2: IDEAS -->
+<div id="tab-ideas" class="tab-content">
+  <div class="container" style="padding:0">
+    <p class="section-title">Banco de ideas para proyectos</p>
+    <p class="section-desc">Ideas para specials y social tools en periodismo de datos. Haz clic en una tarjeta para ver el detalle completo: pregunta, datos disponibles y producto sugerido. Filtren por temática.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterIdeas('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterIdeas('justicia', this)">⚖️ Justicia</button>
+      <button class="filter-btn" onclick="filterIdeas('elecciones', this)">🗳️ Elecciones</button>
+      <button class="filter-btn" onclick="filterIdeas('desinformacion', this)">📡 Desinformación</button>
+      <button class="filter-btn" onclick="filterIdeas('social', this)">🤝 Social tools</button>
+    </div>
+
+    <div class="ideas-grid" id="ideasGrid"></div>
+  </div>
+</div>
+
+<!-- TAB 3: REFERENCIAS -->
+<div id="tab-referencias" class="tab-content">
+  <div class="container" style="padding:0">
+    <p class="section-title">Proyectos de referencia y fuentes de datos</p>
+    <p class="section-desc">Ejemplos de periodismo de datos e investigaciones sobre elecciones y justicia en Perú y la región. Úsalos como inspiración, no como límite.</p>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:32px">
+
+      <div class="form-block" style="border-left:2px solid #5b8ff9">
+        <div class="step-num" style="color:#7aabff">REFERENCIA CLAVE · ELECCIONES</div>
+        <div class="card-title" style="font-size:15px; margin:8px 0 6px">Ojo Público: Arquitectura de la desinformación electoral</div>
+        <p class="card-body">Análisis de miles de cuentas en X que amplificaron narrativas de fraude sin evidencia durante las elecciones del 12 de abril 2026. Identifica actores nacionales e internacionales y un patrón de coordinación agresivo. Parte del <strong>EITF</strong> (Electoral Integrity Task Force).</p>
+        <div class="card-data" style="margin-top:12px">
+          TÉCNICAS USADAS: <span>análisis de redes sociales, OSINT, coordinación con red AmaLlulla, fact-checking</span>
+        </div>
+      </div>
+
+      <div class="form-block" style="border-left:2px solid #ff6b6b">
+        <div class="step-num" style="color:#ff8c8c">REFERENCIA CLAVE · JUSTICIA</div>
+        <div class="card-title" style="font-size:15px; margin:8px 0 6px">Proyectos del Laboratorio (tu clase)</div>
+        <p class="card-body">Radar de impunidad judicial, Motor de IA para sentencias, Mapa de rutas de denuncia, Índice territorial de acceso a la justicia, Chatbot ciudadano. Todos apuntan a cubrir el vacío entre cómo "debería funcionar" el sistema y cómo funciona en la práctica.</p>
+        <div class="card-data" style="margin-top:12px">
+          VER: <span>Slides 17–24 de tu clase para el detalle de cada propuesta</span>
+        </div>
+      </div>
+
+      <div class="form-block" style="border-left:2px solid #80d4a8">
+        <div class="step-num" style="color:#80d4a8">FUENTES DE DATOS · ELECCIONES</div>
+        <ul style="font-size:13px; color:var(--text-muted); line-height:2; margin-top:4px; list-style:none">
+          <li>🗳️ <strong style="color:var(--text)">ONPE</strong> — resultados, actas, estadísticas</li>
+          <li>⚖️ <strong style="color:var(--text)">JNE</strong> — candidatos, HV, resoluciones</li>
+          <li>🪪 <strong style="color:var(--text)">RENIEC</strong> — padrón electoral anonimizado</li>
+          <li>📡 <strong style="color:var(--text)">ONPE Observatorio</strong> — desinformación electoral</li>
+          <li>🔍 <strong style="color:var(--text)">Infogob JNE</strong> — historial de partidos y candidatos</li>
+          <li>🌐 <strong style="color:var(--text)">API de X/Twitter</strong> — análisis de narrativas en redes</li>
+        </ul>
+      </div>
+
+      <div class="form-block" style="border-left:2px solid var(--accent)">
+        <div class="step-num">FUENTES DE DATOS · JUSTICIA</div>
+        <ul style="font-size:13px; color:var(--text-muted); line-height:2; margin-top:4px; list-style:none">
+          <li>🏛️ <strong style="color:var(--text)">Poder Judicial</strong> — expedientes, estadísticas</li>
+          <li>🔎 <strong style="color:var(--text)">Ministerio Público</strong> — denuncias, fiscalías</li>
+          <li>🛡️ <strong style="color:var(--text)">Defensoría del Pueblo</strong> — reportes e informes</li>
+          <li>📊 <strong style="color:var(--text)">INEI</strong> — indicadores de acceso a servicios</li>
+          <li>📋 <strong style="color:var(--text)">Ley N° 27806</strong> — pedidos de acceso a info</li>
+          <li>🤖 <strong style="color:var(--text)">Resoluciones en PDF</strong> — extracción con IA</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <div class="step-num">PROYECTOS REGIONALES DE REFERENCIA</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:12px">
+        <div>
+          <p style="font-size:12px; font-weight:600; color:var(--text); margin-bottom:4px">La Nación Data (Argentina)</p>
+          <p class="card-body">Especiales interactivos sobre justicia, corrupción y datos públicos. Referente técnico en la región.</p>
+        </div>
+        <div>
+          <p style="font-size:12px; font-weight:600; color:var(--text); margin-bottom:4px">CIPER Chile</p>
+          <p class="card-body">Investigaciones con datos sobre poder, corrupción institucional y seguimiento de procesos judiciales.</p>
+        </div>
+        <div>
+          <p style="font-size:12px; font-weight:600; color:var(--text); margin-bottom:4px">El Universal Data (México)</p>
+          <p class="card-body">Visualización de datos electorales y especiales interactivos sobre política y sociedad.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Copiado al portapapeles</div>
+
+<script>
+// Tab navigation
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function updateProgress() {
+  const fields = ['q_nombre','q_problema','q_problema_dato','q_objetivo','q_pregunta','q_datos','q_producto','q_usuario','q_impacto','q_vacio'];
+  const filled = fields.filter(id => document.getElementById(id) && document.getElementById(id).value.trim().length > 5).length;
+  document.getElementById('progressFill').style.width = (filled / fields.length * 100) + '%';
+}
+
+// Chip selection (global, works for dynamically added chips too via delegation)
+document.addEventListener('change', e => {
+  if (e.target.matches('.chip input')) {
+    e.target.parentElement.classList.toggle('selected', e.target.checked);
+  }
+});
+
+// Get chip values
+function getChips(groupId) {
+  return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map(i => i.value);
+}
+
+// ── OPERATIVO: Data sources ──────────────────────────────────
+let dsCount = 0;
+function addDataSource() {
+  dsCount++;
+  const container = document.getElementById('data-sources-list');
+  const div = document.createElement('div');
+  div.className = 'dynamic-row';
+  div.id = 'ds-' + dsCount;
+  div.innerHTML = `
+    <div class="dynamic-row-header">
+      <span class="row-num">FUENTE ${dsCount}</span>
+      <button class="remove-btn" onclick="this.closest('.dynamic-row').remove()">✕</button>
+    </div>
+    <div class="form-row" style="gap:10px">
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">Nombre de la fuente</label>
+        <input type="text" placeholder="ej. Poder Judicial - estadísticas procesales" class="ds-nombre">
+      </div>
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">¿Cómo la obtendrán?</label>
+        <select class="ds-metodo">
+          <option value="">— seleccionar —</option>
+          <option>📥 Descarga directa (ya es pública)</option>
+          <option>📨 Pedido por transparencia (Ley 27806)</option>
+          <option>🕷️ Web scraping automatizado</option>
+          <option>⚙️ API pública</option>
+          <option>📄 Extracción de PDFs</option>
+          <option>🤖 Extracción con IA</option>
+          <option>📋 Encuesta / levantamiento propio</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row" style="gap:10px">
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">Estado actual</label>
+        <select class="ds-estado">
+          <option value="">— seleccionar —</option>
+          <option>🟢 Ya la tenemos</option>
+          <option>🟡 Sabemos dónde conseguirla</option>
+          <option>🔴 Hay que investigar si existe</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">Tiempo estimado de obtención</label>
+        <select class="ds-tiempo">
+          <option value="">— seleccionar —</option>
+          <option>Inmediato (ya disponible)</option>
+          <option>1–3 días</option>
+          <option>1 semana</option>
+          <option>2–3 semanas</option>
+          <option>Más de un mes (ej. pedido de transparencia)</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label style="font-size:12px; margin-bottom:4px">¿Hay algún obstáculo o riesgo con esta fuente?</label>
+      <input type="text" placeholder="ej. El portal suele tener bot-blocking / los PDFs son escaneados sin OCR..." class="ds-riesgo">
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+// ── OPERATIVO: Interviews ───────────────────────────────────
+let intCount = 0;
+function addInterview() {
+  intCount++;
+  const container = document.getElementById('interviews-list');
+  const div = document.createElement('div');
+  div.className = 'dynamic-row';
+  div.innerHTML = `
+    <div class="dynamic-row-header">
+      <span class="row-num">ENTREVISTA ${intCount}</span>
+      <button class="remove-btn" onclick="this.closest('.dynamic-row').remove()">✕</button>
+    </div>
+    <div class="form-row" style="gap:10px">
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">Perfil de la persona</label>
+        <input type="text" placeholder="ej. Juez de familia con experiencia en femicidios..." class="int-perfil">
+      </div>
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">Tipo de entrevista</label>
+        <select class="int-tipo">
+          <option value="">— seleccionar —</option>
+          <option>🧠 Experto temático (valida el análisis)</option>
+          <option>🏛️ Fuente oficial (tiene los datos)</option>
+          <option>👤 Usuario real (va a usar la herramienta)</option>
+          <option>🎙️ Testimonio / caso ilustrativo</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row" style="gap:10px">
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">¿Para qué la necesitan?</label>
+        <input type="text" placeholder="ej. Validar si los patrones encontrados tienen sentido jurídico..." class="int-para">
+      </div>
+      <div>
+        <label style="font-size:12px; margin-bottom:4px">¿Ya tienen contacto?</label>
+        <select class="int-contacto">
+          <option value="">— seleccionar —</option>
+          <option>🟢 Sí, confirmado</option>
+          <option>🟡 Tenemos referencia, falta confirmar</option>
+          <option>🔴 Hay que buscar a quién contactar</option>
+        </select>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+// ── OPERATIVO: Semáforo ─────────────────────────────────────
+const semaforoState = {};
+function setSemaforo(btn, dim, color) {
+  semaforoState[dim] = { color, label: btn.textContent };
+  btn.closest('.sem-btns').querySelectorAll('.sem-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  checkSemaforo();
+}
+function checkSemaforo() {
+  const dims = ['datos','tecnica','tiempo','editorial'];
+  if (dims.every(d => semaforoState[d])) {
+    const rojos = dims.filter(d => semaforoState[d].color === 'rojo').length;
+    const amarillos = dims.filter(d => semaforoState[d].color === 'amarillo').length;
+    let msg = '', color = '';
+    if (rojos === 0 && amarillos === 0) {
+      msg = '🟢 <strong>Proyecto viable.</strong> Tienen todo para avanzar con confianza.';
+      color = 'rgba(100,200,150,0.08)';
+    } else if (rojos === 0) {
+      msg = `🟡 <strong>Viable con ajustes.</strong> Hay ${amarillos} dimensión${amarillos>1?'es':''} que requieren atención. Definan un plan específico para resolverlas antes de comprometerse.`;
+      color = 'rgba(232,197,71,0.08)';
+    } else if (rojos === 1) {
+      msg = '🟠 <strong>Riesgo controlable.</strong> Hay un punto rojo que puede bloquear el proyecto. Resuélvanlo primero o reduzcan el alcance en esa dimensión.';
+      color = 'rgba(255,150,50,0.08)';
+    } else {
+      msg = `🔴 <strong>Replantear el proyecto.</strong> Hay ${rojos} dimensiones críticas sin resolver. Consideren reducir el alcance del producto o cambiar de enfoque antes de comprometerse.`;
+      color = 'rgba(255,107,107,0.08)';
+    }
+    const res = document.getElementById('viabilidad-resultado');
+    res.style.display = 'block';
+    res.style.background = color;
+    document.getElementById('viabilidad-texto').innerHTML = msg;
+  }
+}
+
+// ── OPERATIVO: Gantt ─────────────────────────────────────────
+const ganttColors = [
+  '#e8c547','#5b8ff9','#ff6b6b','#64c896','#f09a5a','#b07ef8','#5bc4c4','#f76fa3'
+];
+let ganttRows = [
+  { name: 'Obtención de datos',   start: 1, end: 2, resp: '', color: 0 },
+  { name: 'Limpieza y análisis',  start: 2, end: 3, resp: '', color: 1 },
+  { name: 'Entrevistas',          start: 3, end: 4, resp: '', color: 2 },
+  { name: 'Producción',           start: 4, end: 6, resp: '', color: 3 },
+  { name: 'Revisión editorial',   start: 6, end: 7, resp: '', color: 4 },
+  { name: 'Publicación',          start: 7, end: 8, resp: '', color: 5 },
+];
+
+let dragging = null; // { rowIdx, edge: 'start'|'end'|'move', startX, origStart, origEnd }
+
+function totalWeeks() {
+  return parseInt(document.getElementById('gantt-total-weeks').value) || 8;
+}
+
+function renderGantt() {
+  const tw = totalWeeks();
+  const chart = document.getElementById('gantt-chart');
+  const ROW_H = 44;
+  const LABEL_W = 140;
+  const RESP_W = 90;
+  const HANDLE = 8;
+
+  // Week header
+  let weekCols = '';
+  for (let w = 1; w <= tw; w++) {
+    weekCols += `<div style="flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:9px;color:var(--text-dim);letter-spacing:0.06em;padding:4px 0;border-right:1px solid var(--border)">S${w}</div>`;
+  }
+
+  // Rows
+  let rowsHTML = ganttRows.map((row, i) => {
+    const pct = (v) => ((v - 1) / tw * 100).toFixed(3) + '%';
+    const wPct = (((row.end - row.start) / tw) * 100).toFixed(3) + '%';
+    const lPct = pct(row.start);
+    const col = ganttColors[row.color % ganttColors.length];
+
+    return `
+    <div class="gantt-row" data-idx="${i}" style="display:flex;align-items:center;border-bottom:1px solid var(--border);height:${ROW_H}px;position:relative">
+      <!-- label -->
+      <div style="width:${LABEL_W}px;min-width:${LABEL_W}px;padding:0 10px;overflow:hidden">
+        <input
+          class="gantt-name"
+          data-idx="${i}"
+          value="${row.name}"
+          style="background:none;border:none;color:var(--text);font-size:12px;width:100%;outline:none;cursor:text"
+          onchange="ganttRows[${i}].name=this.value"
+        >
+      </div>
+      <!-- bar area -->
+      <div class="gantt-track" data-idx="${i}" style="flex:1;position:relative;height:100%;cursor:default">
+        <!-- week grid lines -->
+        ${Array.from({length:tw-1},(_,k)=>`<div style="position:absolute;top:0;bottom:0;left:${((k+1)/tw*100).toFixed(2)}%;width:1px;background:var(--border);pointer-events:none"></div>`).join('')}
+        <!-- bar -->
+        <div
+          class="gantt-bar"
+          data-idx="${i}"
+          style="position:absolute;top:8px;bottom:8px;left:${lPct};width:${wPct};background:${col};border-radius:3px;display:flex;align-items:center;min-width:12px;cursor:grab;user-select:none"
+          onmousedown="startDrag(event,${i},'move')"
+          ontouchstart="startDrag(event,${i},'move')"
+        >
+          <div class="gantt-handle" onmousedown="startDrag(event,${i},'start')" ontouchstart="startDrag(event,${i},'start')" style="position:absolute;left:0;top:0;bottom:0;width:${HANDLE}px;cursor:ew-resize;background:rgba(0,0,0,0.25);border-radius:3px 0 0 3px"></div>
+          <span style="flex:1;text-align:center;font-size:10px;font-family:'DM Mono',monospace;color:#0f0f0f;font-weight:500;pointer-events:none;white-space:nowrap;overflow:hidden;padding:0 10px">S${row.start}–S${row.end}</span>
+          <div class="gantt-handle" onmousedown="startDrag(event,${i},'end')" ontouchstart="startDrag(event,${i},'end')" style="position:absolute;right:0;top:0;bottom:0;width:${HANDLE}px;cursor:ew-resize;background:rgba(0,0,0,0.25);border-radius:0 3px 3px 0"></div>
+        </div>
+      </div>
+      <!-- responsable -->
+      <div style="width:${RESP_W}px;min-width:${RESP_W}px;padding:0 8px">
+        <input
+          value="${row.resp}"
+          placeholder="Responsable"
+          style="background:none;border:none;border-bottom:1px solid var(--border);color:var(--text-muted);font-size:11px;width:100%;outline:none;padding-bottom:2px"
+          onchange="ganttRows[${i}].resp=this.value"
+        >
+      </div>
+      <!-- delete -->
+      <button onclick="removeGanttRow(${i})" style="background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;padding:0 10px;line-height:1;flex-shrink:0" title="Eliminar fase">✕</button>
+    </div>`;
+  }).join('');
+
+  chart.innerHTML = `
+    <div style="display:flex;border-bottom:1px solid var(--border)">
+      <div style="width:${LABEL_W}px;min-width:${LABEL_W}px;font-family:'DM Mono',monospace;font-size:9px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px">FASE</div>
+      <div style="flex:1;display:flex;border-left:1px solid var(--border)">${weekCols}</div>
+      <div style="width:${RESP_W}px;min-width:${RESP_W}px;font-family:'DM Mono',monospace;font-size:9px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;padding:6px 8px">RESPONSABLE</div>
+      <div style="width:36px"></div>
+    </div>
+    <div id="gantt-rows" style="border-left:1px solid var(--border)">${rowsHTML}</div>
+  `;
+}
+
+function addGanttRow() {
+  const tw = totalWeeks();
+  ganttRows.push({ name: 'Nueva fase', start: 1, end: Math.min(2, tw), resp: '', color: ganttRows.length });
+  renderGantt();
+}
+
+function removeGanttRow(i) {
+  ganttRows.splice(i, 1);
+  renderGantt();
+}
+
+function getTrackX(trackEl, clientX) {
+  const rect = trackEl.getBoundingClientRect();
+  return (clientX - rect.left) / rect.width;
+}
+
+function startDrag(e, idx, edge) {
+  e.preventDefault();
+  e.stopPropagation();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const track = document.querySelector(`.gantt-track[data-idx="${idx}"]`);
+  dragging = { idx, edge, startX: clientX, origStart: ganttRows[idx].start, origEnd: ganttRows[idx].end, trackEl: track };
+
+  const onMove = (ev) => {
+    if (!dragging) return;
+    const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+    const dx = cx - dragging.startX;
+    const tw = totalWeeks();
+    const trackW = dragging.trackEl.getBoundingClientRect().width;
+    const deltWeeks = Math.round(dx / trackW * tw);
+    let { origStart, origEnd } = dragging;
+
+    if (dragging.edge === 'move') {
+      let ns = origStart + deltWeeks;
+      let ne = origEnd + deltWeeks;
+      const span = ne - ns;
+      ns = Math.max(1, Math.min(tw - span + 1, ns));
+      ne = ns + span;
+      ganttRows[dragging.idx].start = ns;
+      ganttRows[dragging.idx].end = ne;
+    } else if (dragging.edge === 'start') {
+      let ns = Math.max(1, Math.min(origEnd - 1, origStart + deltWeeks));
+      ganttRows[dragging.idx].start = ns;
+    } else {
+      let ne = Math.max(origStart + 1, Math.min(tw, origEnd + deltWeeks));
+      ganttRows[dragging.idx].end = ne;
+    }
+    renderGantt();
+  };
+
+  const onUp = () => {
+    dragging = null;
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('mouseup', onUp);
+    document.removeEventListener('touchmove', onMove);
+    document.removeEventListener('touchend', onUp);
+  };
+
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onUp);
+  document.addEventListener('touchmove', onMove, { passive: false });
+  document.addEventListener('touchend', onUp);
+}
+
+renderGantt();
+
+
+// Init: add one data source and one interview row on load
+addDataSource();
+addInterview();
+
+// ── OPERATIVO: Generate output ───────────────────────────────
+function generateOperativo() {
+  // Gather data sources
+  const dsSections = Array.from(document.querySelectorAll('#data-sources-list .dynamic-row')).map((row, i) => {
+    return `Fuente ${i+1}: ${row.querySelector('.ds-nombre').value || '(sin nombre)'} | Método: ${row.querySelector('.ds-metodo').value || '-'} | Estado: ${row.querySelector('.ds-estado').value || '-'} | Tiempo: ${row.querySelector('.ds-tiempo').value || '-'} | Riesgo: ${row.querySelector('.ds-riesgo').value || '-'}`;
+  }).join('\n');
+
+  // Gather interviews
+  const intSections = Array.from(document.querySelectorAll('#interviews-list .dynamic-row')).map((row, i) => {
+    return `Entrevista ${i+1}: ${row.querySelector('.int-perfil').value || '(sin perfil)'} | Tipo: ${row.querySelector('.int-tipo').value || '-'} | Para qué: ${row.querySelector('.int-para').value || '-'} | Contacto: ${row.querySelector('.int-contacto').value || '-'}`;
+  }).join('\n');
+
+  // Gather cronograma from Gantt
+  const cronoLines = ganttRows.map((r, i) => `Fase ${i+1}: ${r.name} | Semanas ${r.start}–${r.end} | Responsable: ${r.resp || '-'}`).join('\n');
+
+  // Skills
+  const skills = getChips('chips-skills');
+  const gaps = document.getElementById('q_gaps').value.trim();
+  const teamSize = document.getElementById('q_team_size').value;
+  const weeks = document.getElementById('q_weeks').value;
+
+  // Semaforo
+  const dims = ['datos','tecnica','tiempo','editorial'];
+  const dimLabels = { datos:'Acceso a datos', tecnica:'Capacidad técnica', tiempo:'Tiempo disponible', editorial:'Viabilidad editorial' };
+  const semLines = dims.map(d => semaforoState[d] ? `${dimLabels[d]}: ${semaforoState[d].label}` : `${dimLabels[d]}: (sin evaluar)`).join('\n');
+
+  const sections = [
+    { label: 'FUENTES DE DATOS Y OBTENCIÓN', value: dsSections || '(sin completar)' },
+    { label: 'ENTREVISTAS NECESARIAS', value: intSections || '(sin completar)' },
+    { label: 'EQUIPO', value: `Tamaño: ${teamSize || '-'} | Plazo: ${weeks || '-'}\nHabilidades: ${skills.join(', ') || '-'}\nBrechas a resolver: ${gaps || '-'}` },
+    { label: 'CRONOGRAMA', value: cronoLines },
+    { label: 'SEMÁFORO DE VIABILIDAD', value: semLines },
+  ];
+
+  const panel = document.getElementById('outputPanelOp');
+  const content = document.getElementById('outputContentOp');
+  content.innerHTML = sections.map(s => `
+    <div class="output-section">
+      <div class="output-label">${s.label}</div>
+      <div class="output-value">${s.value.replace(/\n/g, '<br>')}</div>
+    </div>
+  `).join('');
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window._outputTextOp = sections.map(s => `${s.label}\n${s.value}`).join('\n\n---\n\n');
+}
+
+function copyOutputOp() {
+  if (!window._outputTextOp) return;
+  navigator.clipboard.writeText(window._outputTextOp).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  });
+}
+
+// ── TAB 1: Generate output ───────────────────────────────────
+function generateOutput() {
+  const nombre = document.getElementById('q_nombre').value.trim();
+  const problema = document.getElementById('q_problema').value.trim();
+  const problemaDato = document.getElementById('q_problema_dato').value.trim();
+  const objetivo = document.getElementById('q_objetivo').value.trim();
+  const pregunta = document.getElementById('q_pregunta').value.trim();
+  const datos = document.getElementById('q_datos').value.trim();
+  const producto = document.getElementById('q_producto').value.trim();
+  const usuario = document.getElementById('q_usuario').value.trim();
+  const impacto = document.getElementById('q_impacto').value.trim();
+  const vacio = document.getElementById('q_vacio').value.trim();
+  const riesgoTec = document.getElementById('q_riesgo_tec').value.trim();
+  const riesgoEdit = document.getElementById('q_riesgo_edit').value.trim();
+
+  const recoleccion = getChips('chips-recoleccion');
+  const tipoProducto = getChips('chips-producto');
+  const tipoUsuario = getChips('chips-usuario');
+
+  const panel = document.getElementById('outputPanel');
+  const content = document.getElementById('outputContent');
+
+  const sections = [
+    { label: 'Nombre del proyecto', value: nombre || '(sin definir)' },
+    { label: 'Problema central', value: problema + (problemaDato ? '\n\nEn datos: ' + problemaDato : '') || '(sin completar)' },
+    { label: 'Objetivo del proyecto', value: objetivo || '(sin completar)' },
+    { label: 'Pregunta periodística', value: pregunta || '(sin completar)' },
+    { label: 'Datos y fuentes', value: datos + (recoleccion.length ? '\n\nTipo de recolección: ' + recoleccion.join(', ') : '') },
+    { label: 'Producto / herramienta', value: (tipoProducto.length ? 'Tipo: ' + tipoProducto.join(', ') + '\n\n' : '') + (producto || '(sin completar)') },
+    { label: 'Usuario objetivo', value: (tipoUsuario.length ? 'Perfil: ' + tipoUsuario.join(', ') + '\n\n' : '') + (usuario || '(sin completar)') },
+    { label: 'Impacto esperado', value: impacto || '(sin completar)' },
+    { label: 'Vacío que cubre / diferenciador', value: vacio || '(sin completar)' },
+    { label: 'Riesgos técnicos', value: riesgoTec || '(sin completar)' },
+    { label: 'Riesgos editoriales / éticos', value: riesgoEdit || '(sin completar)' },
+  ];
+
+  content.innerHTML = sections.map(s => `
+    <div class="output-section">
+      <div class="output-label">${s.label}</div>
+      <div class="output-value">${s.value.replace(/\n/g, '<br>')}</div>
+    </div>
+  `).join('');
+
+  panel.classList.add('visible');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window._outputText = sections.map(s => `${s.label.toUpperCase()}\n${s.value}`).join('\n\n---\n\n');
+}
+
+function copyOutput() {
+  if (!window._outputText) return;
+  navigator.clipboard.writeText(window._outputText).then(() => {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  });
+}
+
+// ── Ideas ────────────────────────────────────────────────────
+const ideas = [
+  {
+    tag: 'elecciones',
+    tagLabel: 'Elecciones',
+    emoji: '🗳️',
+    titulo: 'Monitor de narrativas electorales en redes',
+    resumen: 'Herramienta que rastrea en tiempo real las narrativas dominantes (fraude, desinformación, ataques) en X, TikTok y Telegram durante procesos electorales.',
+    pregunta: '¿Cómo se organizan y amplifican las narrativas de desinformación electoral, quiénes las impulsan y con qué velocidad se viralizan?',
+    datos: 'API de X (Twitter), Telegram público, TikTok scraping, ONPE Observatorio de Desinformación',
+    producto: 'Dashboard con mapa de calor de narrativas, red de cuentas coordinadas, línea de tiempo de viralizaciones',
+    usuario: 'Periodistas, fact-checkers, organismos electorales, ONG de derechos digitales',
+    vacio: 'El proyecto de Ojo Público (EITF) hace análisis post-hoc; esta herramienta lo haría en tiempo casi real durante la campaña y el día de elecciones'
+  },
+  {
+    tag: 'elecciones',
+    tagLabel: 'Elecciones',
+    emoji: '🗳️',
+    titulo: 'Perfil cruzado de candidatos con datos abiertos',
+    resumen: 'Buscador que integra HV del JNE, declaraciones juradas de bienes, sentencias, denuncias, sanciones y vínculos empresariales de todos los candidatos.',
+    pregunta: '¿Qué sabe realmente el elector sobre el historial legal, patrimonial y político de los candidatos que aparecen en su cédula?',
+    datos: 'Infogob JNE, SUNAT, SUNARP, Poder Judicial, Ministerio Público, ONPE (financiamiento)',
+    producto: 'Buscador tipo "¿a quién voto?" con ficha unificada por candidato, alertas de inconsistencias y comparador entre postulantes',
+    usuario: 'Votantes, periodistas, estudiantes, sociedad civil',
+    vacio: 'El JNE tiene Infogob pero sin cruce automático de datos judiciales ni patrimoniales. No existe un perfil unificado accesible'
+  },
+  {
+    tag: 'elecciones',
+    tagLabel: 'Elecciones',
+    emoji: '🗳️',
+    titulo: 'Simulador de segunda vuelta y transferencia de voto',
+    resumen: 'Herramienta interactiva que permite explorar escenarios electorales: ¿qué pasa si X candidato queda fuera? ¿A dónde va su voto? ¿Cómo vota históricamente cada región?',
+    pregunta: '¿Cómo se distribuyen geográficamente las preferencias electorales y cómo se transferirían los votos en distintos escenarios de segunda vuelta?',
+    datos: 'Resultados históricos ONPE (2016, 2021, 2026), encuestas pre-electorales, datos georreferenciados por región y distrito',
+    producto: 'Mapa interactivo + simulador donde el usuario ajusta parámetros y ve escenarios proyectados',
+    usuario: 'Ciudadanía general, analistas políticos, medios de comunicación',
+    vacio: 'Los medios muestran mapas estáticos. No existe un simulador ciudadano interactivo para explorar escenarios con datos reales'
+  },
+  {
+    tag: 'elecciones',
+    tagLabel: 'Elecciones',
+    emoji: '🗳️',
+    titulo: 'Promesómetro electoral',
+    resumen: 'Seguimiento en tiempo real de las promesas de campaña: qué prometieron, qué cumplieron, qué incumplieron, con fuente y evidencia.',
+    pregunta: '¿Qué tan consistentes son los candidatos y autoridades electas entre sus promesas de campaña y sus acciones de gobierno?',
+    datos: 'Planes de gobierno JNE, declaraciones públicas (scraped de medios), votaciones del Congreso, normas promulgadas, presupuesto ejecutado (MEF)',
+    producto: 'Dashboard tipo "promesómetro" con semáforo de cumplimiento, línea de tiempo por candidato y notificaciones cuando una promesa se cumple o incumple',
+    usuario: 'Ciudadanía, periodistas de seguimiento político, ONGs de transparencia',
+    vacio: 'Congreso Visible y similares monitorean votaciones pero no el ciclo completo promesa → acción → resultado con datos cruzados'
+  },
+  {
+    tag: 'justicia',
+    tagLabel: 'Justicia',
+    emoji: '⚖️',
+    titulo: 'Radar de impunidad judicial',
+    resumen: 'Visor que permite seguir el "destino" de los casos: dónde se archivan, dónde demoran extremadamente, qué tipos de delito terminan con baja sanción.',
+    pregunta: '¿En qué tipos de casos, territorios o etapas el sistema judicial produce archivo, demora extrema o baja sanción?',
+    datos: 'Estadísticas del Poder Judicial, Ministerio Público, denuncias por tipo de delito, tiempos procesales',
+    producto: 'Visor con filtros por región, tipo de delito y resultado final. El usuario puede ver el "mapa de la impunidad" territorial',
+    usuario: 'Periodistas de investigación, abogados, ONGs de derechos humanos, académicos',
+    vacio: 'El PJ publica estadísticas agregadas pero sin posibilidad de cruzar tipo de delito + región + resultado + tiempo en una sola interfaz'
+  },
+  {
+    tag: 'justicia',
+    tagLabel: 'Justicia',
+    emoji: '⚖️',
+    titulo: 'Analizador de sentencias con IA',
+    resumen: 'Sistema que lee resoluciones y sentencias y detecta: lenguaje revictimizante, estereotipos de género, complejidad del lenguaje y patrones por juez o región.',
+    pregunta: '¿Qué patrones de lenguaje, sesgos y estereotipos de género aparecen en las resoluciones judiciales peruanas sobre violencia contra la mujer?',
+    datos: 'Resoluciones del Poder Judicial en PDF, scraping de plataformas públicas, pedidos de acceso por Ley 27806',
+    producto: 'Analizador online donde se sube una resolución y la IA identifica patrones problemáticos + especial de investigación con hallazgos',
+    usuario: 'Abogados/as, víctimas y sus representantes, periodistas, academia',
+    vacio: 'No existe en Perú una herramienta de análisis sistemático de lenguaje judicial con enfoque de género'
+  },
+  {
+    tag: 'justicia',
+    tagLabel: 'Justicia',
+    emoji: '⚖️',
+    titulo: 'Mapa de acceso real a la justicia',
+    resumen: 'Índice territorial que mide el acceso real a la justicia por región: distancia a servicios, lenguas originarias, déficit de defensores públicos, carga procesal.',
+    pregunta: '¿Dónde en el Perú es más difícil acceder a la justicia y qué factores lo determinan?',
+    datos: 'INEI, Ministerio de Justicia (MINJUS), Defensoría del Pueblo, PJ, datos georreferenciados de juzgados y fiscalías',
+    producto: 'Mapa + ranking + metodología pública. El usuario puede explorar su provincia y ver qué tan lejos está del servicio de justicia más cercano',
+    usuario: 'Ciudadanía, defensores públicos, ONGs, gobierno regional',
+    vacio: 'No existe un índice público que combine distancia física, carga procesal, cobertura lingüística y pobreza en un solo indicador consultable'
+  },
+  {
+    tag: 'justicia',
+    tagLabel: 'Justicia',
+    emoji: '⚖️',
+    titulo: 'Chatbot de orientación legal ciudadana',
+    resumen: 'Asistente que ayuda a entender dónde denunciar, qué documentos llevar, qué institución corresponde, qué derechos tiene la persona. Disponible en español y lenguas originarias.',
+    pregunta: '¿Cómo reducir la brecha entre el conocimiento del sistema legal y el ciudadano común que enfrenta una situación de injusticia?',
+    datos: 'Normativa pública, MINJUS, Defensoría del Pueblo, MIMP (para casos de violencia), información de plazos y procedimientos',
+    producto: 'Chatbot web o WhatsApp con flujos de orientación según tipo de situación. Versión en quechua como diferenciador clave',
+    usuario: 'Ciudadanía general, especialmente personas que acaban de vivir una situación que requiere denuncia',
+    vacio: 'PideClaro cubre acceso a información. Este chatbot cubre orientación procesal: qué hacer una vez que sé que quiero denunciar'
+  },
+  {
+    tag: 'desinformacion',
+    tagLabel: 'Desinformación',
+    emoji: '📡',
+    titulo: 'Detector de deepfakes y audios manipulados políticos',
+    resumen: 'Herramienta que analiza audios, videos e imágenes de contenido político y evalúa probabilidad de manipulación con IA.',
+    pregunta: '¿Cómo pueden los ciudadanos y periodistas verificar en segundos si un audio o video político ha sido generado o manipulado con IA?',
+    datos: 'Modelos de detección de deepfake (open source), base de contenidos verificados, casos de desinformación documentados',
+    producto: 'Herramienta web donde se sube el archivo y recibe un reporte de probabilidad de manipulación con explicación del método',
+    usuario: 'Periodistas, fact-checkers, ciudadanos que reciben contenido sospechoso en WhatsApp',
+    vacio: 'Las herramientas existentes (Sensity, FakeCatcher) son en inglés, de pago o requieren conocimientos técnicos. No hay una versión accesible en español con foco político peruano'
+  },
+  {
+    tag: 'desinformacion',
+    tagLabel: 'Desinformación',
+    emoji: '📡',
+    titulo: 'Mapa de ecosistemas de desinformación en Perú',
+    resumen: 'Visualización de las redes de cuentas, canales de Telegram y páginas de Facebook que coordinan desinformación política en el Perú.',
+    pregunta: '¿Cómo se organiza el ecosistema digital de la desinformación política en Perú y quiénes son los nodos más influyentes?',
+    datos: 'API de X, Telegram, Facebook Ad Library, CrowdTangle (si disponible), datos de EITF/Ojo Público',
+    producto: 'Grafo interactivo actualizable, con filtros por narrativa, período y plataforma. Red que muestra nodos, puentes y amplificadores',
+    usuario: 'Periodistas, investigadores de derechos digitales, organismos electorales',
+    vacio: 'Ojo Público hizo el análisis post-elecciones 2026. Esta herramienta sería un monitor permanente, no solo para períodos electorales'
+  },
+  {
+    tag: 'social',
+    tagLabel: 'Social tool',
+    emoji: '🤝',
+    titulo: 'Simulador de ruta de una denuncia',
+    resumen: 'Interactivo tipo "elige tu camino" que muestra cómo funciona en la práctica el sistema de denuncias en el Perú y dónde se rompe según el tipo de caso.',
+    pregunta: '¿Cuánto tiempo tarda y cuántas instituciones involucra el proceso real de una denuncia en distintos tipos de caso?',
+    datos: 'Normativa, entrevistas a usuarios y operadores, estadísticas del MP y PJ, tiempos procesales por tipo de delito',
+    producto: 'Especial interactivo tipo "recorrido guiado" donde el usuario elige tipo de caso y región, y ve en qué punto el sistema suele bloquearse',
+    usuario: 'Ciudadanía que va a denunciar o ya denunció, periodistas, defensores de DDHH',
+    vacio: 'Los portales institucionales explican cómo "debería" funcionar. Este especial muestra cómo funciona en la práctica con datos reales'
+  },
+  {
+    tag: 'social',
+    tagLabel: 'Social tool',
+    emoji: '🤝',
+    titulo: 'Buscador de candidatos de segunda vuelta 2026',
+    resumen: 'Herramienta de consulta ciudadana sobre los dos finalistas de las elecciones peruanas 2026: historial, propuestas, coincidencias y diferencias en temas clave.',
+    pregunta: '¿Cómo le ayudamos al elector a tomar una decisión informada en la segunda vuelta con datos verificados y accesibles?',
+    datos: 'JNE (Infogob, planes de gobierno), ONPE, Poder Judicial, SUNARP, declaraciones juradas',
+    producto: 'Ficha comparativa interactiva con buscador de propuestas por tema, historial de declaraciones y posiciones en 10 temas clave',
+    usuario: 'Electores de cara a la segunda vuelta, jóvenes votando por primera vez',
+    vacio: 'Los medios hacen perfiles pero no una herramienta que permita al usuario explorar y comparar según sus prioridades'
+  }
+];
+
+function renderIdeas(filter = 'all') {
+  const grid = document.getElementById('ideasGrid');
+  const filtered = filter === 'all' ? ideas : ideas.filter(i => i.tag === filter);
+  grid.innerHTML = filtered.map((idea, idx) => `
+    <div class="idea-card" onclick="toggleIdea(this)" data-tag="${idea.tag}">
+      <div>
+        <span class="card-tag tag-${idea.tag}">${idea.emoji} ${idea.tagLabel}</span>
+      </div>
+      <div class="card-title">${idea.titulo}</div>
+      <p class="card-body">${idea.resumen}</p>
+      <div class="card-data">FUENTES CLAVE: <span>${idea.datos.split(',')[0]}${idea.datos.includes(',') ? ' + más' : ''}</span></div>
+      <div class="idea-detail">
+        <div class="detail-row">
+          <div class="detail-label">Pregunta central</div>
+          <div class="detail-value">${idea.pregunta}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Fuentes de datos</div>
+          <div class="detail-value">${idea.datos}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Producto sugerido</div>
+          <div class="detail-value">${idea.producto}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Usuario objetivo</div>
+          <div class="detail-value">${idea.usuario}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Vacío que cubre</div>
+          <div class="detail-value">${idea.vacio}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleIdea(card) {
+  const wasSelected = card.classList.contains('selected');
+  document.querySelectorAll('.idea-card').forEach(c => c.classList.remove('selected'));
+  if (!wasSelected) card.classList.add('selected');
+}
+
+function filterIdeas(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderIdeas(tag);
+}
+
+renderIdeas();
+</script>
+</body>
+</html>
